@@ -50,7 +50,7 @@ config/
 - A Kubernetes cluster (kubectl configured) — go.mod targets client libraries for k8s 1.30.
 - An S3-compatible object store (MinIO, AWS S3, DO Spaces, GCS, etc.) for Parseable's storage backend.
 - [metrics-server](https://github.com/kubernetes-sigs/metrics-server) if using `ParseableClusterAutoscaler` or `ParseableClusterChaos` (both read `metrics.k8s.io`).
-- Go 1.25+ (and Docker, only if building the operator image yourself).
+- Go 1.26.12+ (and Docker, only if building the operator image yourself).
 
 ## Installing the operator
 
@@ -195,7 +195,7 @@ CRD/RBAC manifests are generated via [controller-gen](https://book.kubebuilder.i
 docker build -t <registry>/parseable-operator:<tag> .
 ```
 
-Multi-stage build (`golang:1.25.10` → `gcr.io/distroless/static:nonroot`), runs as non-root, only copies in the Go sources needed for the manager binary.
+Multi-stage build (`golang:1.26.12` → `gcr.io/distroless/static:nonroot`), runs as non-root, only copies in the Go sources needed for the manager binary.
 
 ## License
 
